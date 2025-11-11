@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayStation Kenya</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="PlayStation Kenya Logo" class="logo">
+    <h5>Pay Less for More</h5>
+  </div>
+  <nav class="header-nav">
+    <a href="testimonials.html" class="nav-link">Testimonials & Winners</a>
+  </nav>
+  <div id="cartContainer">
+    <img src="cart.png" id="cartButton" alt="Cart" title="Cart">
+    <span id="cartCount">0</span>
+    <div id="cartDropdown">
+      <ul id="cartItems">
+        <li class="empty-cart">Your cart is empty</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main class="products-main">
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Get PSN Codes Fast & Securely</h1>
+    <p>All Regions – Instant Delivery to WhatsApp & Email</p>
+    <button onclick="goToCheckout()">Shop Now</button>
+  </section>
+
+  <!-- South Africa -->
+  <section class="region" id="region-SA">
+    <h3>South Africa</h3>
+    <div class="cards-container">
+      <div class="card">
+        <img src="psn-card.png" alt="S.A 150R" class="psn-card">
+        <p>S.A 150R</p>
+        <p>1,950 Ksh</p>
+        <button onclick="addToCart('S.A 150R', 1950)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="psn-card.png" alt="S.A 200R" class="psn-card">
+        <p>S.A 200R</p>
+        <p>2,400 Ksh</p>
+        <button onclick="addToCart('S.A 200R', 2400)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="psn-card.png" alt="S.A 250R" class="psn-card">
+        <p>S.A 250R</p>
+        <p>2,900 Ksh</p>
+        <button onclick="addToCart('S.A 250R', 2900)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="psn-card.png" alt="S.A 500R" class="psn-card">
+        <p>S.A 500R</p>
+        <p>5,300 Ksh</p>
+        <button onclick="addToCart('S.A 500R', 5300)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- USA -->
+  <section class="region" id="region-USA">
+    <h3>USA</h3>
+    <div class="cards-container">
+      <div class="card">
+        <img src="psn-card.png" alt="USA $10" class="psn-card">
+        <p>USA $10</p>
+        <p>1,650 Ksh</p>
+        <button onclick="addToCart('USA $10', 1650)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="psn-card.png" alt="USA $20" class="psn-card">
+        <p>USA $20</p>
+        <p>3,400 Ksh</p>
+        <button onclick="addToCart('USA $20', 3400)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="psn-card.png" alt="USA $25" class="psn-card">
+        <p>USA $25</p>
+        <p>4,100 Ksh</p>
+        <button onclick="addToCart('USA $25', 4100)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="psn-card.png" alt="USA $50" class="psn-card">
+        <p>USA $50</p>
+        <p>8,400 Ksh</p>
+        <button onclick="addToCart('USA $50', 8400)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UK -->
+  <section class="region" id="region-UK">
+    <h3>United Kingdom</h3>
+    <div class="cards-container">
+      <div class="card">
+        <img src="psn-card.png" alt="UK £10" class="psn-card">
+        <p>UK £10</p>
+        <p>2,200 Ksh</p>
+        <button onclick="addToCart('UK £10', 2200)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="psn-card.png" alt="UK £20" class="psn-card">
+        <p>UK £20</p>
+        <p>4,500 Ksh</p>
+        <button onclick="addToCart('UK £20', 4500)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="psn-card.png" alt="UK £25" class="psn-card">
+        <p>UK £25</p>
+        <p>5,300 Ksh</p>
+        <button onclick="addToCart('UK £25', 5300)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="psn-card.png" alt="UK £30" class="psn-card">
+        <p>UK £30</p>
+        <p>6,300 Ksh</p>
+        <button onclick="addToCart('UK £30', 6300)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="psn-card.png" alt="UK £50" class="psn-card">
+        <p>UK £50</p>
+        <p>9,500 Ksh</p>
+        <button onclick="addToCart('UK £50', 9500)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 PlayStation Kenya</p>
+  <div class="contact-icons">
+    <a href="https://www.instagram.com/playstation.kenya?igsh=MmZ0NWpzaG5pYjI5" target="_blank">
+      <img src="instagram.png" alt="Instagram">
+    </a>
+    <a href="https://wa.me/254757339376" target="_blank">
+      <img src="whatsapp.png" alt="WhatsApp">
+    </a>
+  </div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+function goToCheckout(){
+  window.location.href = "checkout.html";
+}
+</script>
+
+</body>
+</html>

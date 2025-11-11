@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - PlayStation Kenya</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="PlayStation Kenya Logo" class="logo">
+    <h5>Pay Less for More</h5>
+  </div>
+  <nav class="header-nav">
+    <a href="testimonials.html" class="nav-link">Testimonials & Winners</a>
+  </nav>
+  <div id="cartContainer">
+    <img src="cart.png" id="cartButton" alt="Cart" title="Cart">
+    <span id="cartCount">0</span>
+    <div id="cartDropdown">
+      <ul id="cartItems">
+        <li class="empty-cart">Your cart is empty</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<!-- Checkout Main -->
+<main class="checkout-main">
+  <h2>Checkout</h2>
+
+  <div class="checkout-form-container">
+    <form id="checkoutForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="text" id="phone" placeholder="WhatsApp Number" required>
+
+      <!-- Discount Code -->
+      <div class="discount-container">
+        <input type="text" id="discountCode" placeholder="Enter Discount Code">
+        <button type="button" onclick="applyDiscount()">Apply</button>
+      </div>
+      <p id="discountNote" class="discount-note"></p>
+
+      <!-- Cart Items -->
+      <div id="checkoutCart">
+        <ul></ul>
+      </div>
+
+      <!-- Total -->
+      <div class="total-container">
+        <h3>Total:</h3>
+        <p id="totalPrice">0 Ksh</p>
+      </div>
+
+      <!-- Form Buttons -->
+      <div class="form-buttons">
+        <button type="button" class="back-btn" onclick="goBack()">Back</button>
+        <button type="submit" class="confirm-btn">Confirm Purchase</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 PlayStation Kenya</p>
+  <div class="contact-icons">
+    <a href="https://www.instagram.com/playstation.kenya?igsh=MmZ0NWpzaG5pYjI5" target="_blank">
+      <img src="instagram.png" alt="Instagram">
+    </a>
+    <a href="https://wa.me/254757339376" target="_blank">
+      <img src="whatsapp.png" alt="WhatsApp">
+    </a>
+  </div>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+const checkoutForm = document.getElementById('checkoutForm');
+const discountNote = document.getElementById('discountNote');
+
+function goBack(){
+  window.location.href = "index.html";
+}
+
+function applyDiscount(){
+  const code = document.getElementById('discountCode').value.trim();
+  if(code === "PSN10") {
+    discountNote.textContent = "10% discount applied!";
+    cart = cart.map(i => ({...i, price: Math.round(i.price*0.9)}));
+  } else if(code === "") {
+    discountNote.textContent = "";
+  } else {
+    discountNote.textContent = "Invalid code";
+  }
+  updateCartUI();
+}
+
+checkoutForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  alert("Purchase confirmed! Check your WhatsApp or Email for PSN codes.");
+  cart = [];
+  localStorage.setItem('pskCart', JSON.stringify(cart));
+  updateCartUI();
+});
+</script>
+
+</body>
+</html>
